@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIA Clinics Africa — Hair · Skin · Nutrition · Nairobi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:    #E8266A;
+  --pink-d:  #C01855;
+  --pink-l:  #FF5590;
+  --pink-pal:#FFD6E5;
+  --black:   #0A0A0A;
+  --dark:    #111111;
+  --mid:     #1A1A1A;
+  --charcoal:#2A2A2A;
+  --white:   #FFFFFF;
+  --offwhite:#FAFAFA;
+  --pearl:   #F5F5F7;
+  --silver:  #E8E8E8;
+  --muted:   #888888;
+  --hr:      rgba(232,38,106,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--black);
+  font-family:'Outfit',sans-serif;font-weight:300;
+  overflow-x:hidden;padding-top:42px;}
+section{user-select:none;}a{text-decoration:none;}
+img{display:block;max-width:100%;object-fit:cover;}
+
+/* ── WATERMARK ── */
+.wm{position:fixed;inset:0;z-index:8999;pointer-events:none;overflow:hidden;}
+.wm-t{position:absolute;width:280vw;height:280vh;top:-90vh;left:-90vw;
+  transform:rotate(-28deg);display:flex;flex-direction:column;}
+.wm-r{display:flex;white-space:nowrap;padding:20px 0;}
+.wm-r span{font-family:'Outfit',sans-serif;font-size:10px;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(232,38,106,.06);padding:0 36px;}
+
+/* ── LOCK BANNER ── */
+.lb{position:fixed;top:0;left:0;right:0;z-index:9100;height:42px;
+  background:var(--black);display:flex;align-items:center;justify-content:center;
+  gap:1.2rem;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.4);border-bottom:1px solid rgba(232,38,106,.2);}
+.lb strong{color:var(--pink);}
+.lb a{color:var(--pink-pal);border-bottom:1px solid rgba(232,38,106,.3);transition:color .2s;}
+.lb a:hover{color:var(--white);}
+.lb-s{opacity:.2;}
+
+/* ── WHATSAPP FAB ── */
+.wa{position:fixed;bottom:28px;right:28px;z-index:9000;
+  width:58px;height:58px;border-radius:50%;
+  background:#25D366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .3s,box-shadow .3s;}
+.wa:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 8px 28px rgba(37,211,102,.5);}
+.wa svg{width:30px;height:30px;fill:white;}
+.wa-tip{position:absolute;right:66px;background:var(--black);color:var(--pink-pal);
+  font-size:.7rem;white-space:nowrap;padding:.35rem .9rem;border-radius:20px;
+  opacity:0;transition:opacity .2s;pointer-events:none;}
+.wa:hover .wa-tip{opacity:1;}
+
+/* ── NAV ── */
+nav{position:fixed;top:42px;left:0;right:0;z-index:800;height:68px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 5vw;
+  background:rgba(255,255,255,.98);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--hr);}
+.nav-logo{display:flex;align-items:center;gap:.8rem;}
+/* TIA logo recreation */
+.logo-box{
+  width:48px;height:48px;border-radius:50%;
+  background:var(--white);border:1.5px solid var(--silver);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.logo-inner{text-align:center;line-height:1;}
+.logo-tia{font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:600;
+  color:var(--black);letter-spacing:.02em;}
+.logo-tia span{color:var(--pink);}
+.logo-clinics{font-size:.3rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin-top:1px;}
+.logo-tagline{font-size:.28rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);}
+.nav-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:500;
+  color:var(--black);letter-spacing:.04em;}
+.nav-name span{color:var(--pink);}
+.nav-sub{font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.nav-links{display:flex;gap:2.2rem;list-style:none;}
+.nav-links a{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);transition:color .2s;}
+.nav-links a:hover{color:var(--pink);}
+.nav-book{
+  font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--white);background:var(--pink);
+  padding:.65rem 1.6rem;border:1.5px solid var(--pink);
+  border-radius:2px;font-weight:500;transition:all .25s;}
+.nav-book:hover{background:transparent;color:var(--pink);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:50% 50%;padding-top:68px;}
+
+.hero-l{
+  background:var(--black);
+  padding:10vh 6vw;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;}
+/* Pink gradient glow */
+.hero-l::before{
+  content:'';position:absolute;
+  top:-20%;right:-20%;width:60%;height:60%;
+  background:radial-gradient(circle,rgba(232,38,106,.25) 0%,transparent 70%);
+  pointer-events:none;}
+.hero-l::after{
+  content:'';position:absolute;
+  bottom:-10%;left:-10%;width:50%;height:50%;
+  background:radial-gradient(circle,rgba(232,38,106,.12) 0%,transparent 70%);
+  pointer-events:none;}
+.hero-content{position:relative;z-index:2;}
+.h-eye{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--pink);display:flex;align-items:center;gap:.8rem;margin-bottom:2rem;
+  opacity:0;animation:ri .9s ease .2s forwards;}
+.h-eye::before{content:'';width:22px;height:.5px;background:var(--pink);}
+.h-verified{display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(232,38,106,.12);border:1px solid rgba(232,38,106,.25);
+  padding:.3rem .8rem;border-radius:100px;margin-bottom:1.5rem;
+  font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);
+  opacity:0;animation:ri .9s ease .3s forwards;}
+.h-h1{font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,5.5vw,6rem);font-weight:400;line-height:1.05;
+  color:var(--white);opacity:0;animation:ri .9s ease .45s forwards;}
+.h-h1 em{font-style:italic;color:var(--pink);}
+.h-h1 span{display:block;}
+.h-sub{font-size:.85rem;font-weight:300;color:rgba(255,255,255,.55);
+  margin:1.5rem 0 2.5rem;line-height:1.8;max-width:420px;
+  opacity:0;animation:ri .9s ease .62s forwards;}
+.h-acts{display:flex;gap:.9rem;flex-wrap:wrap;
+  opacity:0;animation:ri .9s ease .78s forwards;}
+.btn-pink{background:var(--pink);color:var(--white);font-size:.62rem;letter-spacing:.15em;
+  text-transform:uppercase;padding:.95rem 2.2rem;border:1.5px solid var(--pink);
+  border-radius:2px;font-weight:500;transition:all .25s;display:inline-block;}
+.btn-pink:hover{background:var(--pink-d);border-color:var(--pink-d);transform:translateY(-2px);}
+.btn-ghost-w{color:var(--white);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;
+  border:1.5px solid rgba(255,255,255,.2);padding:.95rem 2.2rem;border-radius:2px;
+  transition:all .25s;display:inline-block;}
+.btn-ghost-w:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);}
+.h-stats{display:flex;gap:3rem;margin-top:4.5rem;padding-top:2.2rem;
+  border-top:1px solid rgba(255,255,255,.08);
+  opacity:0;animation:ri .9s ease 1s forwards;}
+.hs-n{font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:400;color:var(--pink);line-height:1;}
+.hs-l{font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(255,255,255,.35);margin-top:.3rem;}
+
+/* HERO RIGHT — photo grid */
+.hero-r{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:var(--black);}
+.hp{overflow:hidden;position:relative;}
+.hp img{width:100%;height:100%;object-fit:cover;transition:transform 6s ease,filter .4s;}
+.hp:hover img{transform:scale(1.05);filter:brightness(1.08);}
+/* Pink shimmer on hover */
+.hp::after{content:'';position:absolute;inset:0;
+  background:rgba(232,38,106,0);transition:background .4s;}
+.hp:hover::after{background:rgba(232,38,106,.06);}
+/* Full-height left photo */
+.hp1{grid-row:1/3;grid-column:1/2;}
+.hp2{grid-row:1/2;grid-column:2/3;}
+.hp3{grid-row:2/3;grid-column:2/3;}
+/* Pink accent panel */
+.hp-pink{
+  grid-row:2/3;grid-column:2/3;
+  background:var(--pink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:2rem;}
+.hp-pink .big{font-family:'Playfair Display',serif;font-size:2rem;font-weight:400;
+  font-style:italic;color:var(--white);line-height:1.1;}
+.hp-pink .sm{font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.65);margin-top:.5rem;}
+.hp-pink .tick{font-size:1.2rem;margin-bottom:.5rem;}
+
+@keyframes ri{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── TICKER ── */
+.ticker{height:44px;background:var(--pink);overflow:hidden;display:flex;align-items:center;}
+.t-tr{display:flex;white-space:nowrap;animation:tick 30s linear infinite;}
+.t-it{font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(255,255,255,.85);padding:0 2.5rem;
+  display:flex;align-items:center;gap:1.8rem;}
+.t-it::after{content:'·';color:rgba(255,255,255,.4);font-size:.9rem;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SHARED ── */
+.eye{font-size:.56rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--pink);display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem;}
+.eye::before{content:'';width:20px;height:.5px;background:var(--pink);}
+.st{font-family:'Playfair Display',serif;
+  font-size:clamp(1.9rem,3vw,3.2rem);font-weight:400;line-height:1.15;color:var(--black);}
+.st em{font-style:italic;color:var(--pink);}
+.st--w{color:var(--white);}
+.st--w em{color:var(--pink-l);}
+.sb{font-size:.8rem;font-weight:300;color:var(--muted);line-height:1.95;margin:.7rem 0;}
+
+/* ── BRAND STATEMENT ── */
+.brand-s{
+  background:var(--pearl);
+  padding:6rem 12vw;text-align:center;}
+.brand-s blockquote{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.3rem,2.5vw,2.2rem);
+  font-weight:400;font-style:italic;
+  color:var(--black);line-height:1.6;max-width:800px;margin:0 auto;}
+.brand-s blockquote::before,.brand-s blockquote::after{
+  content:'"';font-size:3rem;color:var(--pink-pal);
+  font-family:'Playfair Display',serif;line-height:0;vertical-align:-.35em;}
+.brand-s cite{display:block;margin-top:1.6rem;font-style:normal;
+  font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--pink);}
+.brand-pills{
+  display:flex;justify-content:center;gap:4.5rem;flex-wrap:wrap;
+  margin-top:3.5rem;padding-top:2.8rem;border-top:1px solid var(--hr);}
+.bp{text-align:center;}
+.bp-ico{font-size:1.2rem;margin-bottom:.5rem;}
+.bp-lbl{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--charcoal);}
+
+/* ── ABOUT ── */
+.about{display:grid;grid-template-columns:1fr 1fr;}
+.about-img{position:relative;overflow:hidden;min-height:560px;}
+.about-img img{width:100%;height:100%;}
+.about-img-ov{position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(232,38,106,.15) 0%,transparent 60%);}
+.about-badge{position:absolute;bottom:2.5rem;right:2.5rem;
+  background:var(--pink);padding:1.3rem 1.8rem;}
+.about-badge .big{font-family:'Playfair Display',serif;
+  font-size:1.8rem;font-weight:400;font-style:italic;color:var(--white);line-height:1;}
+.about-badge .sm{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.65);margin-top:.3rem;}
+.about-tx{background:var(--white);padding:7rem 5vw;
+  display:flex;flex-direction:column;justify-content:center;}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem;}
+.pillar{background:var(--pearl);padding:1.2rem 1.4rem;
+  border-left:2.5px solid var(--pink);}
+.pillar h4{font-size:.74rem;font-weight:500;color:var(--black);margin-bottom:.25rem;}
+.pillar p{font-size:.68rem;color:var(--muted);font-weight:300;}
+
+/* ── SERVICES ── */
+.services{background:var(--offwhite);padding:7rem 5vw;}
+.svc-hd{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:3.5rem;}
+.tabs{display:flex;border-bottom:2px solid var(--silver);margin-bottom:3rem;overflow-x:auto;}
+.tabs::-webkit-scrollbar{display:none;}
+.tb{background:none;border:none;cursor:pointer;padding:.85rem 1.5rem;
+  font-family:'Outfit',sans-serif;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);border-bottom:2.5px solid transparent;margin-bottom:-2px;
+  transition:all .2s;white-space:nowrap;}
+.tb.on,.tb:hover{color:var(--pink);border-bottom-color:var(--pink);}
+.tp{display:none;}
+.tp.on{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--silver);}
+.sc{background:var(--white);padding:2.5rem 2rem;transition:background .3s;position:relative;}
+.sc::after{content:'';position:absolute;top:0;left:0;
+  width:0;height:2.5px;background:var(--pink);transition:width .45s;}
+.sc:hover{background:var(--pearl);}
+.sc:hover::after{width:100%;}
+.sc-n{font-size:.52rem;letter-spacing:.18em;color:var(--silver);margin-bottom:.8rem;}
+.sc h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:500;
+  color:var(--black);margin-bottom:.6rem;}
+.sc p{font-size:.75rem;font-weight:300;color:var(--muted);line-height:1.8;}
+.sc-tag{display:inline-block;margin-top:.8rem;
+  font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--pink);border:1px solid var(--pink-pal);
+  padding:.22rem .7rem;border-radius:100px;}
+
+/* ── RESULTS (before/after style) ── */
+.results{background:var(--black);padding:7rem 5vw;}
+.results .eye{color:var(--pink-l);}
+.results .eye::before{background:var(--pink-l);}
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:3.5rem;background:rgba(255,255,255,.05);}
+.res-card{background:var(--black);padding:2.5rem 2rem;transition:background .3s;position:relative;overflow:hidden;}
+.res-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--pink),var(--pink-l));
+  transform:scaleX(0);transform-origin:left;transition:transform .45s;}
+.res-card:hover{background:var(--dark);}
+.res-card:hover::before{transform:scaleX(1);}
+.res-ico{font-size:2rem;margin-bottom:1.2rem;}
+.res-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;
+  color:var(--white);margin-bottom:.6rem;}
+.res-card p{font-size:.75rem;font-weight:300;color:rgba(255,255,255,.45);line-height:1.8;}
+.res-tag{display:inline-block;margin-top:.8rem;
+  font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--pink);border:1px solid rgba(232,38,106,.3);padding:.22rem .7rem;border-radius:100px;}
+
+/* ── GALLERY ── */
+.gallery{background:var(--pearl);padding:6rem 5vw;}
+.gal-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:280px 180px;
+  gap:3px;margin-top:3rem;background:var(--silver);}
+.gi{overflow:hidden;position:relative;cursor:pointer;}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease,filter .4s;}
+.gi:hover img{transform:scale(1.06);filter:brightness(1.05);}
+.gi1{grid-column:1/2;grid-row:1/3;}
+.gi2{grid-column:2/3;grid-row:1/2;}
+.gi3{grid-column:3/4;grid-row:1/2;}
+.gi4{grid-column:2/3;grid-row:2/3;}
+/* Pink accent */
+.gi5{grid-column:3/4;grid-row:2/3;
+  background:var(--pink);
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:1.5rem;}
+.gi5-txt h3{font-family:'Playfair Display',serif;
+  font-size:1.1rem;font-weight:400;font-style:italic;color:var(--white);line-height:1.4;}
+.gi5-txt p{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);margin-top:.5rem;}
+.gi-cap{position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top,rgba(10,10,10,.85),transparent);
+  padding:.8rem 1rem;opacity:0;transition:opacity .3s;}
+.gi:hover .gi-cap{opacity:1;}
+.gi-cap span{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pink-pal);}
+
+/* ── TESTIMONIALS ── */
+.testimonials{background:var(--white);padding:7rem 5vw;}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2rem;margin-top:4rem;}
+.tc{background:var(--pearl);padding:2.8rem 2.2rem;
+  border-top:3px solid var(--pink);
+  transition:transform .3s,box-shadow .3s;}
+.tc:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(232,38,106,.08);}
+.tc-stars{font-size:.72rem;letter-spacing:.1em;margin-bottom:1.3rem;color:var(--pink);}
+.tc-q{font-family:'Playfair Display',serif;font-size:3.5rem;
+  line-height:.5;color:var(--pink-pal);margin-bottom:.7rem;}
+.tc-txt{font-size:.88rem;font-weight:300;color:var(--charcoal);
+  line-height:1.85;margin-bottom:1.8rem;font-style:italic;}
+.tc-au{display:flex;align-items:center;gap:.75rem;}
+.tc-av{width:38px;height:38px;border-radius:50%;
+  background:var(--pink);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;color:var(--white);font-weight:500;flex-shrink:0;}
+.tc-nm{font-size:.78rem;font-weight:500;color:var(--black);}
+.tc-lc{font-size:.62rem;color:var(--muted);margin-top:.12rem;}
+
+/* ── CTA ── */
+.cta{
+  background:var(--black);
+  padding:9rem 5vw;text-align:center;
+  position:relative;overflow:hidden;}
+.cta::before{
+  content:'TIA';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Playfair Display',serif;font-size:28vw;font-weight:700;
+  color:rgba(232,38,106,.04);pointer-events:none;letter-spacing:-.02em;}
+/* Pink glow orbs */
+.cta::after{
+  content:'';position:absolute;
+  top:-30%;right:-10%;width:50%;height:80%;
+  background:radial-gradient(circle,rgba(232,38,106,.15) 0%,transparent 70%);
+  pointer-events:none;}
+.cta .eye{justify-content:center;color:var(--pink-l);}
+.cta .eye::before{background:var(--pink-l);}
+.cta h2{font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem,5vw,5rem);font-weight:400;
+  color:var(--white);line-height:1.05;margin-bottom:1.3rem;position:relative;z-index:1;}
+.cta h2 em{font-style:italic;color:var(--pink);}
+.cta p{font-size:.82rem;font-weight:300;color:rgba(255,255,255,.5);
+  max-width:440px;margin:0 auto 3rem;line-height:1.9;position:relative;z-index:1;}
+.cta-row{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.cta-info{display:flex;justify-content:center;gap:3.5rem;
+  margin-top:4rem;padding-top:2.5rem;
+  border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap;position:relative;z-index:1;}
+.ci{text-align:center;}
+.ci-ico{font-size:1.2rem;margin-bottom:.4rem;}
+.ci-lbl{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);margin-bottom:.2rem;}
+.ci-val{font-size:.8rem;color:rgba(255,255,255,.7);font-weight:300;}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);padding:5.5rem 5vw 2.5rem;
+  border-top:1px solid rgba(232,38,106,.15);}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem;}
+.ft-logo{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem;}
+.ft-logo-box{width:38px;height:38px;border-radius:50%;background:var(--white);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ft-logo-txt{font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;
+  color:var(--black);letter-spacing:.02em;text-align:center;line-height:1;}
+.ft-logo-txt span{color:var(--pink);}
+.ft-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:400;
+  color:var(--white);letter-spacing:.04em;}
+.ft-name span{color:var(--pink);}
+.ft-p{font-size:.7rem;font-weight:300;color:rgba(255,255,255,.28);
+  line-height:1.9;max-width:230px;margin-bottom:1.4rem;}
+.ft-soc{display:flex;gap:.5rem;}
+.ft-sc{width:32px;height:32px;border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.3);font-size:.6rem;font-weight:500;
+  transition:all .2s;border-radius:2px;}
+.ft-sc:hover{border-color:var(--pink);color:var(--pink);}
+.ft-col h4{font-size:.52rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--pink);margin-bottom:1.4rem;}
+.ft-col ul{list-style:none;}
+.ft-col ul li{font-size:.72rem;font-weight:300;color:rgba(255,255,255,.28);
+  margin-bottom:.6rem;cursor:default;transition:color .2s;}
+.ft-col ul li:hover{color:rgba(255,255,255,.65);}
+.ft-bot{border-top:1px solid rgba(255,255,255,.05);padding-top:1.8rem;
+  display:flex;justify-content:space-between;align-items:center;}
+.ft-bot p{font-size:.56rem;color:rgba(255,255,255,.15);}
+.ft-bot-r{font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.18);}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .85s ease,transform .85s ease;}
+.rv.sh{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr;}
+  .hero-r{height:360px;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr;}
+  .hp1{grid-row:1;grid-column:1/2;}
+  .hp2{grid-row:1;grid-column:2/3;}
+  .hp3{display:none;}
+  .hp-pink{grid-row:1;grid-column:3/4;}
+  .about{grid-template-columns:1fr;}
+  .about-img{min-height:320px;}
+  .svc-hd{grid-template-columns:1fr;}
+  .tp.on{grid-template-columns:1fr 1fr;}
+  .res-grid{grid-template-columns:1fr 1fr;}
+  .t-grid{grid-template-columns:1fr 1fr;}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,200px);}
+  .gi1,.gi2,.gi3,.gi4,.gi5{grid-column:auto;grid-row:auto;}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:2.5rem;}
+}
+@media(max-width:680px){
+  .nav-links{display:none;}
+  .hero-l{padding:4rem 5vw 3rem;}
+  .tp.on{grid-template-columns:1fr;}
+  .res-grid{grid-template-columns:1fr;}
+  .t-grid{grid-template-columns:1fr;}
+  .ft-grid{grid-template-columns:1fr;}
+  .ft-bot{flex-direction:column;gap:.8rem;text-align:center;}
+  .pillars{grid-template-columns:1fr;}
+  .brand-pills{gap:2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- WATERMARK -->
+<div class="wm" aria-hidden="true" id="wm"></div>
+
+<!-- LOCK BANNER -->
+<div class="lb">
+  <span>🔒</span>
+  <span><strong>Design Proposal</strong> — Confidential Preview</span>
+  <span class="lb-s">|</span>
+  <span>Built by <a href="mailto:josiegacau@gmail.com">Josie Gacau</a></span>
+  <span class="lb-s">|</span>
+  <a href="tel:+254745882043">+254 745 882 043</a>
+  <span class="lb-s">|</span>
+  <span>Not for redistribution</span>
+</div>
+
+<!-- WHATSAPP FAB → Josie -->
+<a href="https://wa.me/254745882043" target="_blank" class="wa">
+  <span class="wa-tip">Chat with Josie</span>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-box">
+      <div class="logo-inner">
+        <div class="logo-tia">TI<span>A</span></div>
+        <div class="logo-clinics">CLINICS</div>
+        <div class="logo-tagline">HAIR·SKIN·NUTRITION</div>
+      </div>
+    </div>
+    <div>
+      <div class="nav-name">TIA <span>Clinics</span> Africa</div>
+      <div class="nav-sub">Hair · Skin · Nutrition · Nairobi</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#book">Book</a></li>
+  </ul>
+  <a href="https://wa.me/254782777711" target="_blank" class="nav-book">Book Consultation</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-l">
+    <div class="hero-content">
+      <div class="h-verified">✓ Verified · 118K Followers</div>
+      <div class="h-eye">Kenya's #1 Aesthetic & Wellness Clinic</div>
+      <h1 class="h-h1">
+        <span>Real Results.</span>
+        <span>Real <em>Confidence.</em></span>
+      </h1>
+      <p class="h-sub">Founded by Dr. Arshni Malde — Kenya's pioneer in regenerative medicine. Hair restoration, advanced skin therapies, nutrition and longevity treatments at Muthaiga Grove, Nairobi.</p>
+      <div class="h-acts">
+        <a href="https://wa.me/254782777711" target="_blank" class="btn-pink">Book Consultation</a>
+        <a href="#services" class="btn-ghost-w">Our Services →</a>
+      </div>
+      <div class="h-stats">
+        <div><div class="hs-n">118K</div><div class="hs-l">Followers</div></div>
+        <div><div class="hs-n">5,000+</div><div class="hs-l">Hair Patients</div></div>
+        <div><div class="hs-n">95%</div><div class="hs-l">Satisfaction</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hp hp1">
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&q=85" alt="TIA Clinics treatment">
+    </div>
+    <div class="hp hp2">
+      <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=85" alt="Facial treatment">
+    </div>
+    <div class="hp-pink">
+      <div class="tick">✦</div>
+      <div class="big">Real<br>Results</div>
+      <div class="sm">Muthaiga Grove · Nairobi</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="t-tr">
+    <div class="t-it">Hair Transplant FUE</div>
+    <div class="t-it">Hydrafacial</div>
+    <div class="t-it">Botox & Fillers</div>
+    <div class="t-it">Non-Surgical Facelift</div>
+    <div class="t-it">Korean Head Spa</div>
+    <div class="t-it">IV Antioxidant Therapy</div>
+    <div class="t-it">Laser Hair Removal</div>
+    <div class="t-it">PBM Therapy</div>
+    <div class="t-it">Nutrition & Wellness</div>
+    <div class="t-it">Pain Management</div>
+    <div class="t-it">Skin Brightening</div>
+    <div class="t-it">PRP Treatment</div>
+    <div class="t-it">Hair Transplant FUE</div>
+    <div class="t-it">Hydrafacial</div>
+    <div class="t-it">Botox & Fillers</div>
+    <div class="t-it">Non-Surgical Facelift</div>
+    <div class="t-it">Korean Head Spa</div>
+    <div class="t-it">IV Antioxidant Therapy</div>
+    <div class="t-it">Laser Hair Removal</div>
+    <div class="t-it">PBM Therapy</div>
+    <div class="t-it">Nutrition & Wellness</div>
+    <div class="t-it">Pain Management</div>
+    <div class="t-it">Skin Brightening</div>
+    <div class="t-it">PRP Treatment</div>
+  </div>
+</div>
+
+<!-- BRAND STATEMENT -->
+<div class="brand-s rv">
+  <blockquote>Kenya's premium leading clinic in Aesthetics, Trichology and Wellness — providing specialty services in hair restoration, antioxidant therapy, pain management and non-surgical lifts. A one-stop shop for looking 10 years younger.</blockquote>
+  <cite>— TIA Clinics Africa</cite>
+  <div class="brand-pills">
+    <div class="bp"><div class="bp-ico">💆🏾</div><div class="bp-lbl">Hair · Skin · Nutrition</div></div>
+    <div class="bp"><div class="bp-ico">⚕️</div><div class="bp-lbl">Medically Led</div></div>
+    <div class="bp"><div class="bp-ico">✨</div><div class="bp-lbl">Advanced Technology</div></div>
+    <div class="bp"><div class="bp-ico">🏆</div><div class="bp-lbl">Kenya's #1 Clinic</div></div>
+    <div class="bp"><div class="bp-ico">🔬</div><div class="bp-lbl">Regenerative Medicine</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about rv" id="about">
+  <div class="about-img">
+    <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=900&q=85" alt="Dr. Arshni Malde - Founder TIA Clinics">
+    <div class="about-img-ov"></div>
+    <div class="about-badge">
+      <div class="big">Dr. Arshni</div>
+      <div class="sm">Founder & Medical Director</div>
+    </div>
+  </div>
+  <div class="about-tx">
+    <div class="eye">Who We Are</div>
+    <h2 class="st">Pioneering <em>Aesthetic Medicine</em> in Kenya</h2>
+    <p class="sb">Founded by <strong style="color:var(--black);font-weight:500;">Dr. Arshni Jayesh Malde</strong> — Medical Director and pioneer of regenerative medicine in Kenya — TIA Clinics Africa is the country's premium leading clinic in Aesthetics, Trichology and Wellness.</p>
+    <p class="sb">Dr. Arshni was the <strong style="color:var(--black);font-weight:500;">first in Kenya</strong> to introduce non-surgical facelifts and stem cell pain management. With over 5,000 successful hair transplant patients and a 95% satisfaction rate, her team delivers internationally-standard results at Muthaiga Grove, Nairobi.</p>
+    <div class="pillars">
+      <div class="pillar"><h4>First in Kenya</h4><p>Non-surgical facelifts & stem cell therapy pioneers</p></div>
+      <div class="pillar"><h4>5,000+ Patients</h4><p>Hair transplant surgeries with 95% satisfaction</p></div>
+      <div class="pillar"><h4>Medically Led</h4><p>Qualified doctors, cutting-edge equipment</p></div>
+      <div class="pillar"><h4>Confidential Care</h4><p>Absolute patient privacy and discretion</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services rv" id="services">
+  <div class="svc-hd">
+    <div>
+      <div class="eye">What We Treat</div>
+      <h2 class="st">Our <em>Services</em></h2>
+    </div>
+    <p class="sb">From hair restoration to advanced skin therapies — every treatment is delivered by qualified medical professionals using the latest technology.</p>
+  </div>
+  <div class="tabs">
+    <button class="tb on" onclick="tab('hair',this)">Hair</button>
+    <button class="tb" onclick="tab('skin',this)">Skin</button>
+    <button class="tb" onclick="tab('body',this)">Body & Wellness</button>
+    <button class="tb" onclick="tab('aesthetic',this)">Aesthetics</button>
+    <button class="tb" onclick="tab('nutrition',this)">Nutrition</button>
+  </div>
+
+  <div class="tp on" id="tp-hair">
+    <div class="sc"><div class="sc-n">01</div><h3>FUE Hair Transplant</h3><p>Follicular Unit Extraction — the most advanced permanent hair restoration method. Natural-looking, fuller hair in one or two days.</p><span class="sc-tag">Permanent Solution</span></div>
+    <div class="sc"><div class="sc-n">02</div><h3>Korean Head Spa</h3><p>Deep scalp cleansing and nourishment ritual rooted in Korean beauty. Stimulates growth and improves scalp health dramatically.</p><span class="sc-tag">Scalp Health</span></div>
+    <div class="sc"><div class="sc-n">03</div><h3>PRP Hair Treatment</h3><p>Platelet-Rich Plasma therapy injected into the scalp to stimulate dormant follicles and promote natural hair regrowth.</p><span class="sc-tag">Regenerative</span></div>
+    <div class="sc"><div class="sc-n">04</div><h3>GFC Hair Treatment</h3><p>Growth Factor Concentrate — nurtures transplanted hair grafts for optimal results and accelerated growth post-transplant.</p><span class="sc-tag">Post-Transplant</span></div>
+    <div class="sc"><div class="sc-n">05</div><h3>Laser Hair Removal</h3><p>Permanent reduction of unwanted hair across the body and face using advanced laser technology. Safe for all skin types.</p><span class="sc-tag">Laser</span></div>
+    <div class="sc"><div class="sc-n">06</div><h3>Beard & Eyebrow Transplant</h3><p>Sculpt and define your beard or restore sparse eyebrows using the same FUE technique for natural, permanent results.</p><span class="sc-tag">Speciality</span></div>
+  </div>
+
+  <div class="tp" id="tp-skin">
+    <div class="sc"><div class="sc-n">01</div><h3>Hydrafacial</h3><p>Deep cleanse, exfoliation and hydration in one session. Removes impurities while infusing nourishing serums for a radiant glow. Suitable for all skin types.</p><span class="sc-tag">All Skin Types</span></div>
+    <div class="sc"><div class="sc-n">02</div><h3>Chemical Peels</h3><p>Medical-grade peels that resurface skin, fade pigmentation, reduce acne scars and reveal a fresh, even complexion.</p><span class="sc-tag">Resurfacing</span></div>
+    <div class="sc"><div class="sc-n">03</div><h3>Microneedling</h3><p>Controlled micro-injuries stimulate the skin's natural collagen production. Reduces scars, wrinkles and improves overall texture.</p><span class="sc-tag">Collagen Boost</span></div>
+    <div class="sc"><div class="sc-n">04</div><h3>Skin Brightening</h3><p>Targeted treatments including anti-melasma combos and kojic acid protocols to treat hyperpigmentation, freckles and uneven tone.</p><span class="sc-tag">Brightening</span></div>
+    <div class="sc"><div class="sc-n">05</div><h3>Acne & Scar Treatment</h3><p>Medical-grade protocols targeting active acne, post-acne scarring and keloid removal for clear, smooth skin.</p><span class="sc-tag">Corrective</span></div>
+    <div class="sc"><div class="sc-n">06</div><h3>PBM Therapy</h3><p>Photobiomodulation light therapy for skin rejuvenation, collagen stimulation and deep cellular healing without downtime.</p><span class="sc-tag">Light Therapy</span></div>
+  </div>
+
+  <div class="tp" id="tp-body">
+    <div class="sc"><div class="sc-n">01</div><h3>IV Antioxidant Therapy</h3><p>Direct-to-bloodstream infusion of vitamins and minerals that boost immunity, fight free radicals and restore cellular health immediately.</p><span class="sc-tag">Immunity Boost</span></div>
+    <div class="sc"><div class="sc-n">02</div><h3>Pain Management</h3><p>Stem cell therapy for chronic pain — a pioneering treatment we were first to introduce in Kenya. Significant relief with minimal downtime.</p><span class="sc-tag">Pioneering</span></div>
+    <div class="sc"><div class="sc-n">03</div><h3>Weight Loss Programme</h3><p>Medically supervised one-month programme combining nutrition, treatment and wellness strategies for sustainable, healthy results.</p><span class="sc-tag">Wellness</span></div>
+    <div class="sc"><div class="sc-n">04</div><h3>Longevity Treatments</h3><p>Anti-ageing protocols targeting cellular longevity, energy restoration and overall vitality for a younger, healthier body and mind.</p><span class="sc-tag">Anti-Ageing</span></div>
+  </div>
+
+  <div class="tp" id="tp-aesthetic">
+    <div class="sc"><div class="sc-n">01</div><h3>Non-Surgical Facelift</h3><p>Thread lifts that tighten and lift the face in under an hour — no scalpel, no scarring, immediate visible results. Kenya's first clinic to offer this.</p><span class="sc-tag">No Downtime</span></div>
+    <div class="sc"><div class="sc-n">02</div><h3>Botox</h3><p>Precision Botox injections that relax targeted facial muscles to smooth wrinkles and create a refreshed, youthful appearance.</p><span class="sc-tag">Anti-Wrinkle</span></div>
+    <div class="sc"><div class="sc-n">03</div><h3>Dermal Fillers</h3><p>Restore lost volume, define lips and cheeks, and harmonise facial contours with natural-looking, long-lasting filler results.</p><span class="sc-tag">Volume & Contour</span></div>
+    <div class="sc"><div class="sc-n">04</div><h3>Lip Augmentation</h3><p>Subtle or statement — our lip filler treatments are tailored to your desired aesthetic for beautifully shaped, natural-looking lips.</p><span class="sc-tag">Lip Enhancement</span></div>
+    <div class="sc"><div class="sc-n">05</div><h3>Profile Harmonisation</h3><p>Full-face assessment and strategic filler placement to balance and enhance your natural profile and facial symmetry.</p><span class="sc-tag">Full Face</span></div>
+    <div class="sc"><div class="sc-n">06</div><h3>Mole, Tag & Keloid Removal</h3><p>Safe, precise removal of moles, skin tags and keloids using advanced techniques with minimal scarring and fast healing.</p><span class="sc-tag">Corrective</span></div>
+  </div>
+
+  <div class="tp" id="tp-nutrition">
+    <div class="sc"><div class="sc-n">01</div><h3>Nutrition Consultation</h3><p>Personalised dietary assessment and plan from our nutrition specialists to support your wellness, skin and hair goals from the inside out.</p><span class="sc-tag">Personalised</span></div>
+    <div class="sc"><div class="sc-n">02</div><h3>Gut Health Programme</h3><p>Targeted nutrition protocols for gut health restoration — the foundation of glowing skin, healthy hair and optimal energy levels.</p><span class="sc-tag">Foundation</span></div>
+    <div class="sc"><div class="sc-n">03</div><h3>Wellness Programme</h3><p>Holistic wellness combining nutrition, IV therapy and lifestyle guidance. Because true beauty starts from within.</p><span class="sc-tag">Holistic</span></div>
+  </div>
+</section>
+
+<!-- RESULTS / WHY TIA -->
+<section class="results rv" id="results">
+  <div class="eye">Why Choose TIA</div>
+  <h2 class="st st--w">What Makes Us <em>Different</em></h2>
+  <div class="res-grid">
+    <div class="res-card">
+      <div class="res-ico">🏅</div>
+      <h3>First in Kenya</h3>
+      <p>We introduced non-surgical facelifts and stem cell pain management to Kenya before anyone else.</p>
+      <span class="res-tag">Pioneering</span>
+    </div>
+    <div class="res-card">
+      <div class="res-ico">👩🏾‍⚕️</div>
+      <h3>Medically Led</h3>
+      <p>Every treatment is overseen by qualified medical professionals using internationally certified equipment.</p>
+      <span class="res-tag">Clinical Excellence</span>
+    </div>
+    <div class="res-card">
+      <div class="res-ico">✦</div>
+      <h3>5,000+ Hair Patients</h3>
+      <p>Over five thousand successful hair transplant surgeries with a 95% patient satisfaction rate.</p>
+      <span class="res-tag">Proven Track Record</span>
+    </div>
+    <div class="res-card">
+      <div class="res-ico">🔒</div>
+      <h3>Absolute Privacy</h3>
+      <p>Discreet, confidential care in a serene environment. Your journey is private — always.</p>
+      <span class="res-tag">Confidential</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery rv">
+  <div class="eye">The Clinic</div>
+  <h2 class="st">Inside <em>TIA Clinics</em></h2>
+  <div class="gal-grid">
+    <div class="gi gi1">
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&q=85" alt="TIA Clinics treatment room">
+      <div class="gi-cap"><span>Treatment Suite</span></div>
+    </div>
+    <div class="gi gi2">
+      <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=500&q=85" alt="Facial treatment">
+      <div class="gi-cap"><span>Hydrafacial</span></div>
+    </div>
+    <div class="gi gi3">
+      <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=500&q=85" alt="Dr. Arshni Malde">
+      <div class="gi-cap"><span>Our Facility</span></div>
+    </div>
+    <div class="gi gi4">
+      <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=85" alt="Hair restoration treatment">
+      <div class="gi-cap"><span>Hair Restoration</span></div>
+    </div>
+    <div class="gi5">
+      <div class="gi5-txt">
+        <h3>"Real results. Real confidence."</h3>
+        <p>@tiaclinicsafrica · 118K</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials rv">
+  <div class="eye">Client Stories</div>
+  <h2 class="st">Real People. <em>Real Results.</em></h2>
+  <div class="t-grid">
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <div class="tc-q">"</div>
+      <p class="tc-txt">From Hydrafacials to the non-surgical facelift — every treatment is delivered with professionalism and care. My skin has never looked better and I get compliments all the time!</p>
+      <div class="tc-au"><div class="tc-av">SM</div><div><div class="tc-nm">Sarah M.</div><div class="tc-lc">Nairobi</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <div class="tc-q">"</div>
+      <p class="tc-txt">TIA Clinics gave me back my confidence. The hair restoration treatment was a game-changer and the staff made me feel comfortable throughout. Truly the best clinic in Kenya!</p>
+      <div class="tc-au"><div class="tc-av">JK</div><div><div class="tc-nm">James K.</div><div class="tc-lc">Nairobi</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-stars">★★★★★</div>
+      <div class="tc-q">"</div>
+      <p class="tc-txt">The Botox and fillers look so natural. The team ensured I was well-informed throughout the process. Their luxurious setup makes you feel truly pampered. My go-to clinic!</p>
+      <div class="tc-au"><div class="tc-av">AN</div><div><div class="tc-nm">Amina N.</div><div class="tc-lc">Nairobi</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta rv" id="book">
+  <div class="eye">Start Your Journey</div>
+  <h2>Ready for Your <em>Transformation?</em></h2>
+  <p>Book a consultation today. Our team will design a personalised treatment plan tailored specifically to your goals.</p>
+  <div class="cta-row">
+    <a href="https://wa.me/254782777711" target="_blank" class="btn-pink">💬 WhatsApp Us</a>
+    <a href="https://www.instagram.com/tiaclinicsafrica" target="_blank" class="btn-ghost-w">📸 @tiaclinicsafrica</a>
+  </div>
+  <div class="cta-info">
+    <div class="ci"><div class="ci-ico">📍</div><div class="ci-lbl">Location</div><div class="ci-val">Muthaiga Grove<br>Nairobi, Kenya</div></div>
+    <div class="ci"><div class="ci-ico">📞</div><div class="ci-lbl">Call / WhatsApp</div><div class="ci-val">+254 782 777 711</div></div>
+    <div class="ci"><div class="ci-ico">✓</div><div class="ci-lbl">Verified</div><div class="ci-val">@tiaclinicsafrica<br>118K Followers</div></div>
+    <div class="ci"><div class="ci-ico">⚕️</div><div class="ci-lbl">Specialties</div><div class="ci-val">Hair · Skin · Nutrition<br>Regenerative Medicine</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-logo">
+        <div class="ft-logo-box">
+          <div class="ft-logo-txt">TI<span>A</span><br><span style="font-size:.5rem;color:#888;font-weight:400;letter-spacing:.1em;">CLINICS</span></div>
+        </div>
+        <div class="ft-name">TIA <span>Clinics</span> Africa</div>
+      </div>
+      <p class="ft-p">Kenya's premier aesthetic, trichology and wellness clinic. Hair · Skin · Nutrition · Regenerative Medicine. Muthaiga Grove, Nairobi.</p>
+      <div class="ft-soc">
+        <a href="https://www.instagram.com/tiaclinicsafrica" target="_blank" class="ft-sc">IG</a>
+        <a href="#" class="ft-sc">FB</a>
+        <a href="#" class="ft-sc">TW</a>
+      </div>
+    </div>
+    <div class="ft-col"><h4>Hair</h4><ul><li>FUE Hair Transplant</li><li>Korean Head Spa</li><li>PRP Treatment</li><li>GFC Therapy</li><li>Laser Hair Removal</li></ul></div>
+    <div class="ft-col"><h4>Skin & Aesthetics</h4><ul><li>Hydrafacial</li><li>Botox & Fillers</li><li>Non-Surgical Facelift</li><li>Chemical Peels</li><li>PBM Therapy</li></ul></div>
+    <div class="ft-col"><h4>Visit</h4><ul><li>Muthaiga Grove</li><li>Nairobi, Kenya</li><li>+254 782 777 711</li><li>@tiaclinicsafrica</li><li>tiaclinics.co.ke</li></ul></div>
+  </div>
+  <div class="ft-bot">
+    <p>© 2025 TIA Clinics Africa · Website design proposal by <a href="mailto:josiegacau@gmail.com" style="color:rgba(232,38,106,.35);border-bottom:1px solid rgba(232,38,106,.2);">Josie Gacau</a> · +254 745 882 043</p>
+    <div class="ft-bot-r">Hair · Skin · Nutrition · Nairobi</div>
+  </div>
+</footer>
+
+<script>
+// Watermark
+const wm=document.getElementById('wm');
+const t=document.createElement('div');t.className='wm-t';
+for(let r=0;r<22;r++){
+  const row=document.createElement('div');row.className='wm-r';
+  for(let c=0;c<14;c++){
+    const s=document.createElement('span');
+    s.textContent=c%2===0?'TIA CLINICS AFRICA':'✦ Design Proposal ✦';
+    row.appendChild(s);
+  }
+  t.appendChild(row);
+}
+wm.appendChild(t);
+
+// Tabs
+function tab(id,btn){
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tp-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// Scroll reveal
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('sh');io.unobserve(e.target);}});
+},{threshold:.06});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+['.res-grid','.t-grid','.brand-pills','.pillars'].forEach(s=>{
+  const g=document.querySelector(s);
+  if(g)[...g.children].forEach((c,i)=>c.style.transitionDelay=i*.09+'s');
+});
+</script>
+</body>
+</html>
